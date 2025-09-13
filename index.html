@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wendy's Intaractive Webpage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply bg-gray-900 text-gray-100 flex items-center justify-center min-h-screen p-4;
+        }
+
+        /* Part 1: CSS Keyframe Animation for Background */
+        @keyframes subtle-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-bg {
+            background: linear-gradient(-45deg, #111827, #1f2937, #8a4124, #915a78);
+            background-size: 400% 400%;
+            animation: subtle-gradient 15s ease infinite;
+        }
+
+        /* Part 1: CSS Keyframe Animation for the Box */
+        @keyframes slide-in-out {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px) scale(0.5) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(100px) scale(0.5) rotate(360deg);
+            }
+        }
+
+        .animate-box {
+            animation: slide-in-out 1.5s ease-in-out forwards;
+        }
+
+        /* Part 3: CSS for Modal Animation */
+        .modal-container {
+            @apply fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 transition-opacity duration-300 z-50;
+        }
+
+        .modal-container.hidden {
+            @apply opacity-0 pointer-events-none;
+        }
+
+        @keyframes modal-slide-in {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes modal-slide-out {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(50px); opacity: 0; }
+        }
+
+        .modal-content {
+            animation: modal-slide-in 0.4s ease-out forwards;
+        }
+        
+        .modal-content.closing {
+            animation: modal-slide-out 0.4s ease-out forwards;
+        }
+
+        /* Part 3: CSS for Loading Spinner */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #f97316; /* Tailwind orange-500 */
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            animation: spin 1s linear infinite;
+        }
+        .hidden-spinner {
+            display: none;
+        }
+    </style>
+</head>
+<body class="animated-bg">
+    <div class="max-w-4xl w-full bg-gray-800 bg-opacity-70 backdrop-blur-md rounded-2xl shadow-xl p-8 space-y-8 md:p-12">
+        <header class="text-center space-y-2">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-purple-500">Interactive Web Page</h1>
+            <p class="text-gray-400">Combining CSS, JavaScript, and functional programming.</p>
+        </header>
+
+        <!-- Part 3: Animation Section -->
+        <section class="flex flex-col items-center justify-center space-y-6">
+            <div id="animatedBox" class="w-32 h-32 bg-yellow-500 rounded-xl shadow-lg transform transition-all duration-300 ease-in-out flex items-center justify-center">
+                <img src="attitude.jpg" alt="Placeholder image" class="w-full h-full object-cover rounded-xl">
+            </div>
+            <button id="triggerButton" class="px-6 py-3 bg-gradient-to-r from-orange-500 to-yellow-600 text-white font-bold rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:rotate-[360deg] active:scale-95">
+                Trigger Animation
+            </button>
+        </section>
+
+        <hr class="border-gray-700">
+
+        <!-- Part 2: Functions & Scope Demonstration -->
+        <section class="space-y-4">
+            <h2 class="text-2xl font-bold text-center text-amber-300">JavaScript Logic</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Parameters & Return Value -->
+                <div class="bg-amber-800 p-6 rounded-xl shadow-inner space-y-2">
+                    <h3 class="text-xl font-semibold text-gray-200">Calculate Area</h3>
+                    <p class="text-gray-200">
+                        This demonstrates a function taking parameters and returning a value.
+                    </p>
+                    <div class="bg-amber-900 p-4 rounded-xl font-mono text-lg text-yellow-400">
+                        Area: <span id="areaResult"></span> sq units
+                    </div>
+                </div>
+
+                <!-- Local vs. Global Scope -->
+                <div class="bg-gray-700 p-6 rounded-xl shadow-inner space-y-2">
+                    <h3 class="text-xl font-semibold text-gray-200">Scope Demonstration</h3>
+                    <p class="text-gray-400">
+                        Check the browser's console (F12) to see a demonstration of local vs. global scope in a function.
+                    </p>
+                    <button id="scopeButton" class="w-full px-4 py-2 bg-purple-600 text-white font-semibold rounded-lg transition-transform duration-200 hover:scale-105 active:scale-95">
+                        Run Scope Demo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-gray-700">
+
+        <!-- Part 3: Loading Animation Section -->
+        <section class="flex flex-col items-center space-y-4">
+            <h2 class="text-2xl font-bold text-center text-amber-300">Loading Animation</h2>
+            <div class="flex items-center space-x-4">
+                <button id="loadingButton" class="px-6 py-3 bg-gradient-to-r from-amber-700 to-orange-700 text-white font-bold rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl active:scale-95">
+                    Start Loading
+                </button>
+                <div id="loadingSpinner" class="loading-spinner hidden-spinner"></div>
+            </div>
+        </section>
+
+        <hr class="border-gray-700">
+
+        <!-- Part 3: New Modal Section -->
+        <section class="flex flex-col items-center space-y-4">
+            <h2 class="text-2xl font-bold text-center text-amber-300">Trigger a Modal</h2>
+            <button id="openModalButton" class="px-6 py-3 bg-gradient-to-r from-orange-400 to-yellow-500 text-white font-bold rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl active:scale-95">
+                Open Popup Modal
+            </button>
+        </section>
+    </div>
+
+    <!-- The Modal HTML -->
+    <div id="myModal" class="modal-container hidden">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl space-y-4 max-w-sm w-full relative modal-content">
+            <h3 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-500">Modal Popup</h3>
+            <p class="text-gray-300">You're experiencing the magic of coding.</p>
+            <button id="closeModalButton" class="absolute top-2 right-2 text-gray-400 hover:text-white transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Part 2: JavaScript Functions - Scope, Parameters & Return Values
+        
+        let globalVariable = "I am a global variable.";
+
+        // Function to demonstrate local vs. global scope
+        function showScope() {
+            let localVariable = "I am a local variable.";
+            console.log("Inside the function:");
+            console.log("Global variable:", globalVariable);
+            console.log("Local variable:", localVariable);
+
+            if (true) {
+                let blockScopedVariable = "I am a block-scoped variable.";
+                console.log("Inside the block:", blockScopedVariable);
+            }
+            // The following line would cause an error because blockScopedVariable is not in scope here
+            // console.log(blockScopedVariable); 
+        }
+
+        // Function with parameters and a return value
+        function calculateRectangleArea(width, height) {
+            // A parameter is a local variable to the function.
+            let area = width * height;
+            return area;
+        }
+
+        // Part 3: Combining CSS Animations with JavaScript
+        const animatedBox = document.getElementById('animatedBox');
+        const triggerButton = document.getElementById('triggerButton');
+        const loadingButton = document.getElementById('loadingButton');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const myModal = document.getElementById('myModal');
+        const openModalButton = document.getElementById('openModalButton');
+        const closeModalButton = document.getElementById('closeModalButton');
+
+        // Function to trigger the CSS animation
+        function triggerAnimation(element) {
+            // Add a class to trigger the CSS keyframe animation
+            element.classList.add('animate-box');
+
+            // Remove the class after the animation duration to allow re-triggering
+            element.addEventListener('animationend', () => {
+                element.classList.remove('animate-box');
+            }, { once: true });
+        }
+
+        // Loading animation functionality
+        loadingButton.addEventListener('click', () => {
+            loadingButton.disabled = true;
+            loadingSpinner.classList.remove('hidden-spinner');
+            loadingButton.textContent = 'Loading...';
+
+            // Simulate a network request with a 2-second delay
+            setTimeout(() => {
+                loadingButton.disabled = false;
+                loadingSpinner.classList.add('hidden-spinner');
+                loadingButton.textContent = 'Start Loading';
+            }, 2000);
+        });
+
+        // Event listener to trigger the animation on button click
+        triggerButton.addEventListener('click', () => {
+            triggerAnimation(animatedBox);
+        });
+
+        // Event listener for the scope demo button
+        document.getElementById('scopeButton').addEventListener('click', showScope);
+
+        // Modal functionality
+        openModalButton.addEventListener('click', () => {
+            myModal.classList.remove('hidden');
+        });
+
+        closeModalButton.addEventListener('click', () => {
+            const modalContent = myModal.querySelector('.modal-content');
+            modalContent.classList.add('closing');
+
+            // Hide the modal after the animation completes
+            modalContent.addEventListener('animationend', () => {
+                myModal.classList.add('hidden');
+                modalContent.classList.remove('closing');
+            }, { once: true });
+        });
+
+        // Calculate and display the area on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const width = 10;
+            const height = 15;
+            const area = calculateRectangleArea(width, height);
+            document.getElementById('areaResult').textContent = area;
+        });
+    </script>
+</body>
+</html>
